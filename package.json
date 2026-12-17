@@ -1,0 +1,35 @@
+{
+  "name": "context-token-viewer",
+  "displayName": "Context Token Viewer",
+  "description": "Open a context-token HTML inventory with links to workspace files.",
+  "version": "0.1.1",
+  "publisher": "local-tools",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "files": ["extension.js", "README.md"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "contextTokenViewer.html",
+        "displayName": "Context Token Viewer",
+        "selector": [
+          { "filenamePattern": "*.html" },
+          { "filenamePattern": "*.htm" }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "contextTokenViewer.open",
+        "title": "Context Token Viewer: HTML-Übersicht öffnen"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
